@@ -1,4 +1,4 @@
-#Задание 2: Ищем отклонения альтернатив от идеальной точки
+#Задание 1: Ищем отклонения альтернатив от идеальной точки
 Deviation<-data.frame(matrix(nrow = nrow(Result), ncol = 3))
 row.names(Deviation)<-row.names(Result)
 colnames(Deviation)<-c("Cantine Diomede", "Maglari", "Charles de Fere")
@@ -39,7 +39,7 @@ for (var_name in row.names(Result)){
   )
 }
 
-#Задание 3: Расчет показателей центра распределений 
+#Задание 2: Расчет показателей центра распределений 
 Indicators_names<-c("Среднее", "Медиана","Дисперсия", "Стандартное отклонение", "Коэффициент вариации", 
                     "Максимальное значение", "Минимальное значение", "Размах", "Коэффициент ассиметрии",
                     "Коэффициент эксцесса", "Нижний квартиль", "Верхний квартиль", "Коэффициент дифференциации", "Мода")  
@@ -62,14 +62,14 @@ for (var_name in colnames(Deviation)) {
   Indicators[2,var_name]<-median(Deviation[,var_name])
   Indicators[3,var_name]<-var(Deviation[, var_name])
   
-  #Задание 4:Расчет показателей вариации и размаха баллов
+  #Задание 3: Расчет показателей вариации и размаха баллов
   Indicators[4,var_name]<-sd(Deviation[, var_name])
   Indicators[5,var_name]<-Indicators[4,var_name]/ abs(Indicators[1,var_name])*100
   Indicators[6,var_name]<-max(Deviation[, var_name])
   Indicators[7,var_name]<-min(Deviation[, var_name])
   Indicators[8,var_name]<-Indicators[6, var_name]- Indicators[7, var_name]
   
-  #Задание 5: Расчет показателей характера распределений 
+  #Задание 4: Расчет показателей характера распределений 
   Indicators[9,var_name]<-(n/((n-1)*(n-2)))*sum(((Deviation[, var_name]-Indicators[1,var_name])/Indicators[4,var_name])^3)
   Indicators[10,var_name]<-(n1*(sum((Deviation[, var_name]-Indicators[1,var_name])^4))
                             +3*(2*n-3)*sum((Deviation[,var_name]-Indicators[1, var_name])^2))/(n2*((Indicators[4,var_name])^4))-3
@@ -78,7 +78,7 @@ for (var_name in colnames(Deviation)) {
   Indicators[14, var_name]<- paste0(find_mode(Deviation[, var_name]), collapse = ", ")
 }
 
-#Задание 6:Расчет средних характеристик и разброса значений от идеального продукта
+#Задание 5: Расчет средних характеристик и разброса значений от идеального продукта
 
 Ideal_values<-data.frame(matrix(nrow = nrow(Result), ncol = 10))
 row.names(Ideal_values)<-row.names(Result)
@@ -86,7 +86,7 @@ colnames(Ideal_values)<-c("Мероприятия","Крепость", "Слад
                           "Сорт винограда","Цена", "Выдержка")
 Ideal_values[, 1:10]<- Result[, 1:10]
 
-#Задание 7
+#Задание 6: Визуализация
 Central_measures<-data.frame(matrix(nrow= 4, ncol= ncol(Ideal_values)))
 row.names(Central_measures)<-c("Среднее отклонение","Среднее","Медиана", "Мода")
 colnames(Central_measures)<-colnames(Ideal_values)
