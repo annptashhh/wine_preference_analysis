@@ -18,7 +18,7 @@
 
 ### 2. Сравнение средних характеристик (столбчатая диаграмма)
 
-![Столбчатая диаграмма](wine_preference_analysis/outputs/figures/average_characteristics.png)
+[Столбчатая диаграмма](wine_preference_analysis/outputs/figures/average_characteristics.png)
 
 ---
 
