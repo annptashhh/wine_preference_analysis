@@ -24,13 +24,13 @@
 
 ### 3. Распределение отклонений от идеала (линейный график)
 
-![Линейный график](outputs/figures/line_plot_deviations.png)
+[Линейный график](wine_preference_analysis/outputs/figures/wine_comparison_chart.png)
 
 ---
 
 ### 4. Разброс оценок (ящик с усами / boxplot)
 
-![Диаграмма размаха](outputs/figures/boxplot_deviations.png)
+[Диаграмма размаха](wine_preference_analysis/outputs/figures/boxplot.png)
 
 ## Структура репозитория
 wine-preference-analysis/
