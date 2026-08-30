@@ -12,7 +12,7 @@
 ## Визуализации
 ### 1. Идеальный профиль продукта (паутинчатая диаграмма)
 
-![Радарная диаграмма](outputs/figures/radar_chart_ideal.png)
+[Радарная диаграмма](wine_preference_analysis/outputs/figures/spider_diagram.png)
 
 ---
 
