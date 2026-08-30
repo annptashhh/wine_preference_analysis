@@ -33,10 +33,13 @@
 [Диаграмма размаха](wine_preference_analysis/outputs/figures/boxplot.png)
 
 ## Структура репозитория
+
+<pre>
 wine-preference-analysis/
-├── README.md # Описание проекта
-├── run_analysis.R # Главный исполняемый скрипт
-├── data/ # Исходные данные (.RData)
+├── README.md          # Описание проекта
+├── run_analysis.R     # Главный исполняемый скрипт
+├── data/              # Исходные данные (.RData)
 └── outputs/
-   ├── tables/ # Результаты расчетов (CSV)
-   └── figures/ # Все графики (PNG)
+    ├── tables/        # Результаты расчетов (CSV)
+    └── figures/       # Все графики (PNG)
+</pre>
