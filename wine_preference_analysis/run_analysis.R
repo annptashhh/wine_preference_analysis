@@ -1,6 +1,3 @@
-#Задание 1
-load("C:/Users/Анна/Desktop/projects/wine_preference_analysis/data/data_wine_preference.RData")
-
 #Задание 2: Ищем отклонения альтернатив от идеальной точки
 Deviation<-data.frame(matrix(nrow = nrow(Result), ncol = 3))
 row.names(Deviation)<-row.names(Result)
@@ -127,7 +124,3 @@ for (var_name in colnames(Ideal_values)) {
   Table2[4, var_name]<- median(Ideal_values[,var_name])
   Table2[5, var_name]<- which.max(tabulate(Ideal_values[, var_name]))
 }
-
-write.csv(Deviation, "C:/Users/Анна/Desktop/projects/wine_preference_analysis/outputs/tables/deviations.csv", row.names = TRUE)
-write.csv(Central_measures, "C:/Users/Анна/Desktop/projects/wine_preference_analysis/outputs/tables/ideal_measures.csv", row.names = TRUE)
-write.csv(Indicators, "C:/Users/Анна/Desktop/projects/wine_preference_analysis/outputs/tables/indicators.csv", row.names = TRUE)
