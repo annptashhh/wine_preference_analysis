@@ -124,3 +124,52 @@ for (var_name in colnames(Ideal_values)) {
   Table2[4, var_name]<- median(Ideal_values[,var_name])
   Table2[5, var_name]<- which.max(tabulate(Ideal_values[, var_name]))
 }
+par(mar= c(10, 4,4,2))
+barplot(as.matrix(Table1), beside = TRUE, col = c("blue4", "brown", "darkorange"),
+         main = "Средние характеристики",
+        ylab = "Значения", las =2)
+legend ("bottomright"
+        , legend = c("Среднее"
+                     , "Медиана" , "Мода") ,
+        co1 = c("blue4", "brown", "darkorange"), pch = 15, pt.cex = 1)
+
+
+library(fmsb)
+radarchart(Table2,
+           pco1 = c("blue4",
+                "deeppink",
+                "darkorange"),
+           plwd = 2,
+           plty = 1,
+           title = "Паутинчатая диаграмма")
+legend ("topright",
+        legend = c("Среднее", "Медиана", "Мода"),
+        col = c("blue4",
+                "deeppink",
+                "darkorange"), pch = 15, pt.cex = 1)
+
+inds <- order(Deviation$'Cantine Diomede', decreasing = TRUE)
+ods <- order(Deviation$'Maglari', decreasing = TRUE)
+rds <- order(Deviation$'Charles de Fere', decreasing = TRUE)
+
+plot(x = Deviation$'Cantine Diomede'[inds],
+        main= "Сравнение вин",
+        ylab = "Значения",
+        xlab= "Респонденты",
+        col = "blue", lwd = 2, type = "l",
+        ylin = c(min(c(Deviation$'Cantine Diomede', Deviation$'Charles de Fere', 
+               Deviation$'Maglari')) - 10, max(c(Deviation$'Cantine Diomede', Deviation$'Charles de Fere', 
+               Deviation$'Maglari'))+10))
+lines(x = Deviation$Maglari[ods], col = "deeppink", lwd = 2, type = "l")
+lines(x = Deviation$'Charles de Fere'[rds], col = "darkorange", lwd = 2, type = "l")
+legend (x = "topright", legend = c("Cantine Diomede","Charles de Fere", 
+                                   "Maglari"), col = c("blue3", "deeppink", "darkorange"), lwd = 2,type = "l") 
+              
+              
+boxplot(Deviation$'Cantine Diomede', Deviation$'Charles de Fere', 
+        Deviation$'Maglari',
+        names = c('Cantine Diomede','Charles de Fere','Maglari'),
+        main = "Сравнение вин",
+        ylab = "Оценки",
+        col = c("lightblue", "lightpink3","mediumpurple"),
+border = "black")
